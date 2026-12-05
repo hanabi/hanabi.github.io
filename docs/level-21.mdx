@@ -95,9 +95,8 @@ import ChopMoveIgnitionTwoCards from "./level-21/chop-move-ignition-two-cards.ym
 - Normally, a number 5 rank clue to a 5 that is one-away-from-chop would be either:
   - a _5 Stall_
   - a _5's Chop Move_
-  - a _Play Clue_ on the 5
-- If a _5 Stall_ is impossible (i.e. it is not a stalling situation), then a _5's Chop Move_ on a playable card would normally be treated as a _Play Clue_ on the 5.
-- However, for level 21 players, _Play Clues_ like this are **turned off**. In other words, every number 5 clue that focuses a 5 that is exactly one-away-from-chop would always be a _5's Chop Move_. This is referred to as the _Chop Move Ignition Interaction_.
+- Remember that a _5's Chop Move_ happens [regardless of whether or not the 5 is playable](level-4.mdx#the-5s-chop-move-5cm). Thus, every number 5 clue that focuses a 5 that is exactly one-away-from-chop is always a _5's Chop Move_ (outside of stalling situations).
+- For level 21 players, this means that the clue can also be a _Chop Move Ignition_. This is referred to as the _Chop Move Ignition Interaction_.
 - The _Chop Move Ignition Interaction_ can be tricky for players, since _Chop Move Ignitions_ can look like normal _Finesses_. Players need to remember that the blind-play relates to the card being _Chop Moved_, not the 5 directly.
 - For example, in a 3-player game:
   - It is the _Mid-Game_.
@@ -106,13 +105,12 @@ import ChopMoveIgnitionTwoCards from "./level-21/chop-move-ignition-two-cards.ym
   - Alice clues number 5 to Cathy, touching the blue 5 on slot 4.
   - Bob expected Alice to clue number 1 to Cathy. Thus, this must be a _Chop Move Ignition_. Bob blind-plays his _Finesse Position_ card. It is red 4 and it successfully plays.
   - From Cathy's perspective, she first thought that Alice's clue was a _5's Chop Move_. However, if that were the case, Bob would not have blind-played anything.
-  - Furthermore, Cathy knows that _Play Clues_ on 5's one-away-from-chop using rank clues are turned off. Thus, Bob's blind-play must indicate a _Chop Move Ignition_.
+  - Furthermore, Cathy knows that number 5 clues on 5's one-away-from-chop are never _Play Clues_. Thus, Bob's blind-play must indicate a _Chop Move Ignition_.
   - Thus, Cathy's 5 can be any color (including red). Cathy blind-plays her slot 5 card.
 
 <ChopMoveIgnitionInteraction />
 
 - Importantly, this interaction is **turned off** in the _End-Game_.
-- Note that sometimes, players will use a rank 5 clue to touch an actual playable 5 that is exactly one-away-from-chop. Regardless of whether or not the 5 is playable, the next player needs to react as if it wasn't playable. (This is because it is agreed that all _Play Clue_ interpretations are turned off.)
 
 ### The Chop Move Ignition (CMI) (with 2+ cards Chop Moved)
 
