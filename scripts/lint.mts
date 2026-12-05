@@ -13,7 +13,7 @@ const BAD_WORDS = [
 const yamllintExists = await commandExists("yamllint");
 if (!yamllintExists) {
   throw new Error(
-    'Failed to find "yamllint". You can install it with: pip install --user yamllint',
+    'Failed to find "yamllint". You can install it with: sudo apt install yamllint',
   );
 }
 
