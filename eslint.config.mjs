@@ -38,9 +38,7 @@ export default defineConfig(
   // @template-customization-start
 
   // Do not lint the compiled output.
-  {
-    ignores: ["**/.docusaurus/", "**/build/"],
-  },
+  { ignores: ["**/.docusaurus/", "**/build/"] },
 
   // @template-customization-end
 );

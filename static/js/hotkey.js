@@ -18,13 +18,9 @@ main();
 
 function main() {
   document.addEventListener("keydown", (event) => {
-    // Do not do anything if we have Ctrl, Alt or Meta modifier keys pressed down.
-    if (event.ctrlKey || event.altKey || event.metaKey) {
-      return;
-    }
-
-    // Do not do anything if we are typing in an input field.
-    if (isInputFocused()) {
+    // Do not do anything if we have Ctrl, Alt or Meta modifier keys pressed down, or if we are
+    // typing in an input field.
+    if (event.ctrlKey || event.altKey || event.metaKey || isInputFocused()) {
       return;
     }
 

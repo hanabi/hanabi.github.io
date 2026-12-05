@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-empty-object-type */
-
 import { z } from "zod";
 
 const rankOrEmpty = z.number().min(0).max(5);
@@ -8,8 +6,8 @@ const cardType = z.coerce.string().min(1);
 
 const bigText = z
   .object({
-    text: z.string().min(1),
     color: z.string().min(1).optional(),
+    text: z.string().min(1),
   })
   .strict()
   .readonly();
@@ -20,38 +18,26 @@ const bigText = z
  */
 const textObject = z
   .object({
+    color: z.string().min(1).optional(),
     text: z
       .string()
       .min(1)
       // eslint-disable-next-line unicorn/max-nested-calls
       .or(z.array(z.string().min(1)).min(1).readonly()),
-    color: z.string().min(1).optional(),
   })
   .strict()
   .readonly();
 
 const card = z
   .object({
-    /** The type of card. For example, "r1" to signify a red 1. */
-    type: cardType,
-
-    /** The type of clue that is "on" the card. For example, "r" to signify a red clue. */
-    clue: z.coerce.string().min(1).optional(),
-
     /**
-     * If the card is clued, setting this to true will change the color of the clue arrow to make it
-     * look like the card is being touched again. Defaults to false.
+     * A text label on the top of the card. Can be either a string or an object representing a
+     * string.
      */
-    retouched: z.boolean().optional(),
+    above: z.string().min(1).or(textObject).optional(),
 
-    /** Positive rank pips that should be "turned on", if any. */
-    orange: z.number().min(1).optional(),
-
-    /**
-     * The type of card that can be crossed out. For example, "r1" to signify that it cannot be red
-     * and cannot be a 1.
-     */
-    crossedOut: z.coerce.string().min(1).optional(),
+    /** A text label below the card. Can be either a string or an object representing a string. */
+    below: z.string().min(1).or(textObject).optional(),
 
     /**
      * Whether the card has a clue border. A clue border will automatically be drawn if the card has
@@ -59,20 +45,20 @@ const card = z
      */
     border: z.boolean().optional(),
 
-    /** Whether the card has a trash can overlay on top of it. Defaults to false. */
-    trash: z.boolean().optional(),
-
-    /** Whether the card has a wrench overlay on top of it. Defaults to false. */
-    fix: z.boolean().optional(),
+    /** The type of clue that is "on" the card. For example, "r" to signify a red clue. */
+    clue: z.coerce.string().min(1).optional(),
 
     /** Whether the card has has a cm border around it. Defaults to false. */
     cm: z.boolean().optional(),
 
     /**
-     * A text label on the top of the card. Can be either a string or an object representing a
-     * string.
+     * The type of card that can be crossed out. For example, "r1" to signify that it cannot be red
+     * and cannot be a 1.
      */
-    above: z.string().min(1).or(textObject).optional(),
+    crossedOut: z.coerce.string().min(1).optional(),
+
+    /** Whether the card has a wrench overlay on top of it. Defaults to false. */
+    fix: z.boolean().optional(),
 
     /**
      * A text label in the middle of the card. (If the label is too long, it would wrap to a second
@@ -80,19 +66,31 @@ const card = z
      */
     middleNote: z.coerce.string().min(1).max(6).optional(),
 
-    /** A text label below the card. Can be either a string or an object representing a string. */
-    below: z.string().min(1).or(textObject).optional(),
+    /** Positive rank pips that should be "turned on", if any. */
+    orange: z.number().min(1).optional(),
+
+    /**
+     * If the card is clued, setting this to true will change the color of the clue arrow to make it
+     * look like the card is being touched again. Defaults to false.
+     */
+    retouched: z.boolean().optional(),
+
+    /** Whether the card has a trash can overlay on top of it. Defaults to false. */
+    trash: z.boolean().optional(),
+
+    /** The type of card. For example, "r1" to signify a red 1. */
+    type: cardType,
   })
   .strict()
   .readonly();
 
 const player = z
   .object({
-    name: z.coerce.string().min(1).optional(),
-    clueGiver: z.boolean().optional(),
-    zeroClues: z.boolean().optional(),
     cards: z.array(card).readonly(),
+    clueGiver: z.boolean().optional(),
+    name: z.coerce.string().min(1).optional(),
     offset: z.int().optional(),
+    zeroClues: z.boolean().optional(),
   })
   .strict()
   .readonly();
@@ -107,45 +105,38 @@ const text = z
   .strict()
   .readonly();
 
-const space = z
-  .object({
-    space: z.coerce.number(),
-  })
-  .strict()
-  .readonly();
+const space = z.object({ space: z.coerce.number() }).strict().readonly();
 
 export const hanabiGameStateSchema = z
   .object({
-    suits: z
-      .record(z.string().length(1), z.string().min(1))
-      .readonly()
-      .optional(),
-    stacks: z.array(stack).readonly().optional(),
-    discarded: z.array(cardType).readonly().optional(),
     bigText: bigText.optional(),
+    discarded: z.array(cardType).readonly().optional(),
     players: z
       // eslint-disable-next-line unicorn/max-nested-calls
       .array(player.or(text).or(space).or(z.literal("space")))
       .min(1)
       .readonly(),
+    stacks: z.array(stack).readonly().optional(),
+    suits: z
+      .record(z.string().length(1), z.string().min(1))
+      .readonly()
+      .optional(),
   })
   .strict()
   .readonly();
 
-export interface Stack extends z.infer<typeof stack> {}
+export type Stack = z.infer<typeof stack>;
 
-export interface BigText extends z.infer<typeof bigText> {}
+export type BigText = z.infer<typeof bigText>;
 
-export interface TextObject extends z.infer<typeof textObject> {}
+export type TextObject = z.infer<typeof textObject>;
 
-export interface Card extends z.infer<typeof card> {}
+export type Card = z.infer<typeof card>;
 
-export interface Player extends z.infer<typeof player> {}
+export type Player = z.infer<typeof player>;
 
-export interface Text extends z.infer<typeof text> {}
+export type Text = z.infer<typeof text>;
 
-export interface Space extends z.infer<typeof space> {}
+export type Space = z.infer<typeof space>;
 
-export interface HanabiGameState extends z.infer<
-  typeof hanabiGameStateSchema
-> {}
+export type HanabiGameState = z.infer<typeof hanabiGameStateSchema>;

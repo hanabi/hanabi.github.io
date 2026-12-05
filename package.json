@@ -29,32 +29,32 @@
     ]
   },
   "dependencies": {
-    "@docusaurus/core": "3.10.1",
-    "@docusaurus/faster": "3.10.1",
-    "@docusaurus/plugin-content-docs": "3.10.1",
-    "@docusaurus/preset-classic": "3.10.1",
-    "@docusaurus/theme-mermaid": "3.10.1",
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/faster": "3.10.2",
+    "@docusaurus/plugin-content-docs": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/theme-mermaid": "3.10.2",
     "@mdx-js/react": "3.1.1",
-    "complete-common": "2.29.0",
+    "complete-common": "2.32.0",
     "prism-react-renderer": "2.4.1",
     "raw-loader": "4.0.2",
-    "react": "19.2.7",
+    "react": "19.3.1",
     "react-circular-progressbar": "2.2.0",
-    "react-dom": "19.2.7",
-    "react-zoom-pan-pinch": "4.0.3",
-    "yaml": "2.9.0",
-    "zod": "4.4.3"
+    "react-dom": "19.3.1",
+    "react-zoom-pan-pinch": "4.4.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "complete-cli": "1.5.31",
-    "complete-lint": "5.20.0",
-    "complete-node": "17.0.2",
-    "git-pull-run": "1.6.3",
-    "glob": "13.0.6",
+    "complete-cli": "1.5.35",
+    "complete-lint": "5.28.4",
+    "complete-node": "18.1.2",
+    "git-pull-run": "2.1.0",
+    "glob": "14.0.6",
     "husky": "9.1.7",
-    "prettier-plugin-sh": "0.18.1",
-    "tsx": "4.22.4",
+    "prettier-plugin-sh": "0.20.2",
+    "tsx": "4.23.15",
     "typescript": "6.0.3",
-    "webpack": "5.107.2"
+    "webpack": "5.113.0"
   }
 }

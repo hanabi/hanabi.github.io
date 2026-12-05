@@ -194,10 +194,10 @@ class ImageGenerator {
 
       const fileName = `${suitWord}${rankOrEmpty}`;
       this.svgFile.addImage(`${PIECES_PATH}/cards/${fileName}.svg`, {
+        height: CARD_HEIGHT,
+        width: CARD_WIDTH,
         x: xOffset,
         y: 0,
-        width: CARD_WIDTH,
-        height: CARD_HEIGHT,
       });
 
       xOffset += CARD_WIDTH + HORIZONTAL_SPACING_BETWEEN_CARDS;
@@ -239,10 +239,10 @@ class ImageGenerator {
    */
   private drawTextSeparator(text: string | null, offset = 50) {
     this.svgFile.addText(text, {
+      class: TEXT_COLOR_CLASS,
+      dy: 20,
       x: this.xOffsetWherePlayerBegins + 40,
       y: this.yOffset,
-      dy: 20,
-      class: TEXT_COLOR_CLASS,
     });
     this.yOffset += offset;
   }
@@ -275,39 +275,41 @@ class ImageGenerator {
     const name = player.name ?? PLAYER_NAMES[playerNum] ?? "Unknown";
 
     const r = this.svgFile.addSVG({
+      height: CARD_HEIGHT,
+      width: HORIZONTAL_SPACING_BETWEEN_PLAYER_NAME_AND_HAND,
       x: this.xOffsetWherePlayerBegins,
       y: this.yOffset,
-      width: HORIZONTAL_SPACING_BETWEEN_PLAYER_NAME_AND_HAND,
-      height: CARD_HEIGHT,
     });
     r.addText(name, {
+      class: TEXT_COLOR_CLASS,
+      "dominant-baseline": "central",
+      style: "font-size: 1.4em;",
       x: "0%",
       y: "50%",
-      class: TEXT_COLOR_CLASS,
-      style: "font-size: 1.4em;",
-      "dominant-baseline": "central",
     });
 
-    if (player.clueGiver === true || player.zeroClues === true) {
-      // Based on: https://stackoverflow.com/a/42783381/14347173
-      const clueGiverDescription =
-        player.clueGiver === true ? "Clue Giver" : "0 clues left";
-      r.addText(clueGiverDescription, {
-        x: "0%",
-        y: "50%",
-        dy: "30",
-        fill: "black",
-        "dominant-baseline": "central",
-        filter: "url(#clueGiver)",
-      });
-      r.addText(clueGiverDescription, {
-        x: "0%",
-        y: "50%",
-        dy: "30",
-        fill: "black",
-        "dominant-baseline": "central",
-      });
+    if (player.clueGiver !== true && player.zeroClues !== true) {
+      return;
     }
+
+    // Based on: https://stackoverflow.com/a/42783381/14347173
+    const clueGiverDescription =
+      player.clueGiver === true ? "Clue Giver" : "0 clues left";
+    r.addText(clueGiverDescription, {
+      "dominant-baseline": "central",
+      dy: "30",
+      fill: "black",
+      filter: "url(#clueGiver)",
+      x: "0%",
+      y: "50%",
+    });
+    r.addText(clueGiverDescription, {
+      "dominant-baseline": "central",
+      dy: "30",
+      fill: "black",
+      x: "0%",
+      y: "50%",
+    });
   }
 
   private drawPlayerCard(card: Card) {
@@ -339,13 +341,13 @@ class ImageGenerator {
 
   private drawClueBorder() {
     this.svgFile.addRect({
-      x: this.xOffset - CLUE_BORDER_OVERLAP / 2,
-      y: this.yOffset - CLUE_BORDER_OVERLAP / 2,
-      width: CARD_WIDTH + CLUE_BORDER_OVERLAP,
-      height: CARD_HEIGHT + CLUE_BORDER_OVERLAP,
       fill: CLUE_BORDER_COLOR,
+      height: CARD_HEIGHT + CLUE_BORDER_OVERLAP,
       rx: CARD_ROUNDED_CORNER_SIZE,
       ry: CARD_ROUNDED_CORNER_SIZE,
+      width: CARD_WIDTH + CLUE_BORDER_OVERLAP,
+      x: this.xOffset - CLUE_BORDER_OVERLAP / 2,
+      y: this.yOffset - CLUE_BORDER_OVERLAP / 2,
     });
 
     if (this.yOffset === 0) {
@@ -355,14 +357,14 @@ class ImageGenerator {
 
   private drawCmBorder() {
     this.svgFile.addRect({
-      x: this.xOffset - CLUE_BORDER_OVERLAP / 2,
-      y: this.yOffset - CLUE_BORDER_OVERLAP / 2,
-      width: CARD_WIDTH + CLUE_BORDER_OVERLAP,
-      height: CARD_HEIGHT + CLUE_BORDER_OVERLAP,
       fill: CM_BORDER_COLOR,
-      stroke: "black",
+      height: CARD_HEIGHT + CLUE_BORDER_OVERLAP,
       rx: CARD_ROUNDED_CORNER_SIZE,
       ry: CARD_ROUNDED_CORNER_SIZE,
+      stroke: "black",
+      width: CARD_WIDTH + CLUE_BORDER_OVERLAP,
+      x: this.xOffset - CLUE_BORDER_OVERLAP / 2,
+      y: this.yOffset - CLUE_BORDER_OVERLAP / 2,
     });
 
     if (this.yOffset === 0) {
@@ -391,19 +393,19 @@ class ImageGenerator {
     if (ranks.size !== 1 && suits.size !== 1) {
       // This is a card with an unknown rank and an unknown color.
       const s = this.svgFile.addSVG({
+        height: CARD_HEIGHT,
+        width: CARD_WIDTH,
         x,
         y,
-        width: CARD_WIDTH,
-        height: CARD_HEIGHT,
       });
       s.addRect({
-        x: 0,
-        y: 0,
-        width: CARD_WIDTH,
-        height: CARD_HEIGHT,
         fill: "gray",
+        height: CARD_HEIGHT,
         rx: CARD_ROUNDED_CORNER_SIZE,
         ry: CARD_ROUNDED_CORNER_SIZE,
+        width: CARD_WIDTH,
+        x: 0,
+        y: 0,
       });
       // Always draw pips on clued cards with unknown rank + unknown color.
       const pips = ranks.union(suits);
@@ -411,10 +413,10 @@ class ImageGenerator {
     } else if (ranks.size === 1 && suits.size !== 1) {
       // This is a card with a known rank and an unknown color.
       const s = this.svgFile.addSVG({
+        height: CARD_HEIGHT,
+        width: CARD_WIDTH,
         x,
         y,
-        width: CARD_WIDTH,
-        height: CARD_HEIGHT,
       });
       const rankStrings = [...ranks];
       const firstRank = rankStrings[0];
@@ -422,19 +424,19 @@ class ImageGenerator {
         throw new Error("Failed to parse the first rank.");
       }
       s.addImage(`${PIECES_PATH}/cards/${firstRank}.svg`, {
+        height: CARD_HEIGHT,
+        width: CARD_WIDTH,
         x: 0,
         y: 0,
-        width: CARD_WIDTH,
-        height: CARD_HEIGHT,
       });
       this.drawCardPips(s, suits, crossedOut, orange);
     } else if (ranks.size !== 1 && suits.size === 1) {
       // This is a card with a known color and an unknown rank.
       const s = this.svgFile.addSVG({
+        height: CARD_HEIGHT,
+        width: CARD_WIDTH,
         x,
         y,
-        width: CARD_WIDTH,
-        height: CARD_HEIGHT,
       });
       const suitStrings = [...suits];
       const firstSuit = suitStrings[0];
@@ -446,10 +448,10 @@ class ImageGenerator {
         throw new Error("Failed to parse the first suit name.");
       }
       s.addImage(`${PIECES_PATH}/cards/${suitName}.svg`, {
+        height: CARD_HEIGHT,
+        width: CARD_WIDTH,
         x: 0,
         y: 0,
-        width: CARD_WIDTH,
-        height: CARD_HEIGHT,
       });
       this.drawCardPips(s, ranks, crossedOut, orange);
     } else {
@@ -471,10 +473,10 @@ class ImageGenerator {
       this.svgFile.addImage(
         `${PIECES_PATH}/cards/${suitName}${firstRank}.svg`,
         {
+          height: CARD_HEIGHT,
+          width: CARD_WIDTH,
           x,
           y,
-          width: CARD_WIDTH,
-          height: CARD_HEIGHT,
         },
       );
     }
@@ -490,19 +492,19 @@ class ImageGenerator {
     const pips = new Set(cardTypeWithoutX);
 
     const s = this.svgFile.addSVG({
+      height: CARD_HEIGHT,
+      width: CARD_WIDTH,
       x: this.xOffset,
       y: this.yOffset,
-      width: CARD_WIDTH,
-      height: CARD_HEIGHT,
     });
     s.addRect({
-      x: 0,
-      y: 0,
-      width: CARD_WIDTH,
-      height: CARD_HEIGHT,
       fill: "gray",
+      height: CARD_HEIGHT,
       rx: CARD_ROUNDED_CORNER_SIZE,
       ry: CARD_ROUNDED_CORNER_SIZE,
+      width: CARD_WIDTH,
+      x: 0,
+      y: 0,
     });
 
     this.drawCardPips(s, pips, card.crossedOut, card.orange);
@@ -570,19 +572,21 @@ class ImageGenerator {
     }
 
     // Validate that the suits come in order (with respect to the play stacks).
-    if (letters.length >= 2) {
-      const sortedLetters = [...letters].toSorted((a, b) => {
-        const aa = this.suitAbbreviations.indexOf(a);
-        const bb = this.suitAbbreviations.indexOf(b);
-        return aa - bb;
-      });
-      const lettersString = letters.join("");
-      const sortedLettersString = sortedLetters.join("");
-      if (lettersString !== sortedLettersString) {
-        throw new Error(
-          `When defining a card, the suits must be specified in order from left to right. In other words, "${lettersString}" should be "${sortedLettersString}".`,
-        );
-      }
+    if (letters.length < 2) {
+      return;
+    }
+
+    const sortedLetters = [...letters].toSorted((a, b) => {
+      const aa = this.suitAbbreviations.indexOf(a);
+      const bb = this.suitAbbreviations.indexOf(b);
+      return aa - bb;
+    });
+    const lettersString = letters.join("");
+    const sortedLettersString = sortedLetters.join("");
+    if (lettersString !== sortedLettersString) {
+      throw new Error(
+        `When defining a card, the suits must be specified in order from left to right. In other words, "${lettersString}" should be "${sortedLettersString}".`,
+      );
     }
   }
 
@@ -601,26 +605,26 @@ class ImageGenerator {
       }
 
       const rect = svg.addSVG({
+        height: CARD_HEIGHT / 5,
+        width: rankPipWidth,
         x: (rank - 1) * rankPipWidth,
         y: (CARD_HEIGHT * 4) / 5,
-        width: rankPipWidth,
-        height: CARD_HEIGHT / 5,
       });
       rect.addText(rank.toString(), {
-        x: "50%",
-        y: "50%",
+        "dominant-baseline": "central",
         fill: orangeSet.has(rank.toString()) ? "orange" : "white",
         style: "filter: url(#shadow_rank)",
         "text-anchor": "middle",
-        "dominant-baseline": "central",
+        x: "50%",
+        y: "50%",
       });
       if (crossedOutSet.has(rank.toString())) {
         rect.addImage(`${PIECES_PATH}/x.png`, {
-          x: CARD_WIDTH / 10 - 6,
-          y: CARD_HEIGHT / 10 - 6,
-          width: 12,
           height: 12,
           style: "filter: url(#black_x_rank)",
+          width: 12,
+          x: CARD_WIDTH / 10 - 6,
+          y: CARD_HEIGHT / 10 - 6,
         });
       }
     }
@@ -634,20 +638,20 @@ class ImageGenerator {
       svg.addImage(
         `${PIECES_PATH}/pips/${this.suitAbbreviationToWord.get(color)}.svg`,
         {
-          x: CARD_WIDTH / 2 - 6 - 20 * Math.sin(angle * i),
-          y: CARD_HEIGHT / 2 - 6 - 20 * Math.cos(angle * i),
-          width: 12,
           height: 12,
           style: "filter: url(#shadow_suit)",
+          width: 12,
+          x: CARD_WIDTH / 2 - 6 - 20 * Math.sin(angle * i),
+          y: CARD_HEIGHT / 2 - 6 - 20 * Math.cos(angle * i),
         },
       );
       if (crossedOutSet.has(color)) {
         svg.addImage(`${PIECES_PATH}/x.png`, {
-          x: CARD_WIDTH / 2 - 6 - 20 * Math.sin(angle * i) - 2,
-          y: CARD_HEIGHT / 2 - 6 - 20 * Math.cos(angle * i) - 2,
-          width: 16,
           height: 16,
           style: "filter: url(#black_x_suit)",
+          width: 16,
+          x: CARD_WIDTH / 2 - 6 - 20 * Math.sin(angle * i) - 2,
+          y: CARD_HEIGHT / 2 - 6 - 20 * Math.cos(angle * i) - 2,
         });
       }
     }
@@ -656,21 +660,21 @@ class ImageGenerator {
   private drawExtraCardAttributes(card: Card) {
     if (card.trash === true) {
       this.svgFile.addImage(`${PIECES_PATH}/trashcan.png`, {
-        x: this.xOffset + 5,
-        y: this.yOffset + 5,
-        width: CARD_WIDTH - 10,
         height: CARD_HEIGHT - 10,
         opacity: "0.4",
+        width: CARD_WIDTH - 10,
+        x: this.xOffset + 5,
+        y: this.yOffset + 5,
       });
     }
 
     if (card.fix === true) {
       this.svgFile.addImage(`${PIECES_PATH}/wrench.png`, {
-        x: this.xOffset + 5,
-        y: this.yOffset + 5,
-        width: CARD_WIDTH - 10,
         height: CARD_HEIGHT - 10,
         opacity: "0.8",
+        width: CARD_WIDTH - 10,
+        x: this.xOffset + 5,
+        y: this.yOffset + 5,
       });
     }
 
@@ -679,10 +683,10 @@ class ImageGenerator {
       // Draw the arrow above the card.
       const arrowName = card.retouched === true ? "arrow_dark" : "arrow";
       this.svgFile.addImage(`${PIECES_PATH}/${arrowName}.svg`, {
+        height: 70,
+        width: 50,
         x: this.xOffset + 10,
         y: this.yOffset - 40,
-        width: 50,
-        height: 70,
       });
 
       // Draw the clue circle on the arrow.
@@ -712,26 +716,26 @@ class ImageGenerator {
       this.svgFile.addElement("circle", {
         cx,
         cy,
-        r: "15",
         fill: color,
+        r: "15",
         stroke: color === "black" ? "white" : "black",
         "stroke-width": "2",
       });
 
       if (/^\d$/v.test(clue)) {
         const r = this.svgFile.addSVG({
+          height: 16,
+          width: 16,
           x: this.xOffset + 27,
           y: this.yOffset - 23,
-          width: 16,
-          height: 16,
         });
         r.addText(clue, {
-          x: "50%",
-          y: "50%",
+          "dominant-baseline": "central",
           fill: "white",
           style: "font-size: 1.4em;",
           "text-anchor": "middle",
-          "dominant-baseline": "central",
+          x: "50%",
+          y: "50%",
         });
       }
 
@@ -751,31 +755,33 @@ class ImageGenerator {
       }
     }
 
-    if (card.middleNote !== undefined) {
-      const colors: ReadonlyMap<string, string> = new Map([
-        ["(R)", "salmon"],
-        ["(B)", "deepskyblue"],
-        ["(G)", "lightgreen"],
-        ["(Y)", "yellow"],
-        ["(P)", "violet"],
-      ]);
-      const color = colors.get(card.middleNote) ?? "white";
-      const r = this.svgFile.addSVG({
-        x: this.xOffset,
-        y: this.yOffset,
-        width: CARD_WIDTH,
-        height: CARD_HEIGHT,
-      });
-      r.addText(card.middleNote, {
-        x: "50%",
-        y: "50%",
-        fill: color,
-        stroke: color,
-        style: "font-size: 1.5em; filter: url(#shadow_rank);",
-        "text-anchor": "middle",
-        "dominant-baseline": "central",
-      });
+    if (card.middleNote === undefined) {
+      return;
     }
+
+    const colors: ReadonlyMap<string, string> = new Map([
+      ["(R)", "salmon"],
+      ["(B)", "deepskyblue"],
+      ["(G)", "lightgreen"],
+      ["(Y)", "yellow"],
+      ["(P)", "violet"],
+    ]);
+    const color = colors.get(card.middleNote) ?? "white";
+    const r = this.svgFile.addSVG({
+      height: CARD_HEIGHT,
+      width: CARD_WIDTH,
+      x: this.xOffset,
+      y: this.yOffset,
+    });
+    r.addText(card.middleNote, {
+      "dominant-baseline": "central",
+      fill: color,
+      stroke: color,
+      style: "font-size: 1.5em; filter: url(#shadow_rank);",
+      "text-anchor": "middle",
+      x: "50%",
+      y: "50%",
+    });
   }
 
   /** @returns The offset corresponding to the height of the text that was written. */
@@ -817,38 +823,43 @@ class ImageGenerator {
     if (firstLine.startsWith("Rainbow")) {
       width = 85;
       r = this.svgFile.addSVG({
+        height: 20 * lines.length,
+        width,
         x: this.xOffset - 10,
         y: this.yOffset + offset,
-        width,
-        height: 20 * lines.length,
       });
     } else {
       width = 64;
       r = this.svgFile.addSVG({
+        height: 20 * lines.length,
+        width,
         x: this.xOffset + 3,
         y: this.yOffset + offset,
-        width,
-        height: 20 * lines.length,
       });
     }
     const textColor = COLORS_WITH_BLACK_TEXT.has(color) ? "black" : "white";
 
     r.addRect({
-      x: 0,
-      y: 0,
-      width,
+      fill: color === "rainbow" ? "url(#rainbowtext)" : color,
       height: 20 * lines.length,
       stroke: textColor,
-      fill: color === "rainbow" ? "url(#rainbowtext)" : color,
+      width,
+      x: 0,
+      y: 0,
     });
 
     for (const [i, line] of lines.entries()) {
-      r.addSVG({ x: 0, y: 20 * i, width, height: 20 }).addText(line, {
-        x: "50%",
-        y: "50%",
+      r.addSVG({
+        height: 20,
+        width,
+        x: 0,
+        y: 20 * i,
+      }).addText(line, {
+        "dominant-baseline": "central",
         fill: textColor,
         "text-anchor": "middle",
-        "dominant-baseline": "central",
+        x: "50%",
+        y: "50%",
       });
     }
 
@@ -883,26 +894,26 @@ class ImageGenerator {
     const textColor = COLORS_WITH_BLACK_TEXT.has(color) ? "black" : "white";
 
     const r = this.svgFile.addSVG({
+      height: TEXT_HEIGHT,
+      width: TEXT_WIDTH,
       x: xOfText,
       y: yOfText,
-      width: TEXT_WIDTH,
-      height: TEXT_HEIGHT,
     });
     r.addRect({
-      x: 0,
-      y: 0,
-      width: TEXT_WIDTH,
+      fill: color,
       height: TEXT_HEIGHT,
       stroke: textColor,
-      fill: color,
+      width: TEXT_WIDTH,
+      x: 0,
+      y: 0,
     });
     r.addText(text, {
+      "dominant-baseline": "central",
+      fill: textColor,
+      style: "font-size: 2em;",
+      "text-anchor": "middle",
       x: "50%",
       y: "50%",
-      fill: textColor,
-      "text-anchor": "middle",
-      "dominant-baseline": "central",
-      style: "font-size: 2em;",
     });
 
     this.leftYOffset += TEXT_HEIGHT + VERTICAL_SPACING_BETWEEN_PLAYERS;
@@ -924,11 +935,11 @@ class ImageGenerator {
     const yOfDiscardPile = this.leftYOffset;
 
     this.svgFile.addImage(`${PIECES_PATH}/trashcan.png`, {
-      x: xOfDiscardPile,
-      y: yOfDiscardPile,
-      width: TRASH_WIDTH,
       height: TRASH_HEIGHT,
       opacity: "0.2",
+      width: TRASH_WIDTH,
+      x: xOfDiscardPile,
+      y: yOfDiscardPile,
     });
 
     const widthTotal = CARD_WIDTH + ((discarded.length - 1) * CARD_WIDTH) / 2;
@@ -943,15 +954,15 @@ class ImageGenerator {
     }
 
     this.svgFile.addRect({
-      x: xOfDiscardPile,
-      y: yOfDiscardPile,
-      width: TRASH_WIDTH,
+      fill: "none",
       height: TRASH_HEIGHT,
       rx: CARD_ROUNDED_CORNER_SIZE * 2,
       ry: CARD_ROUNDED_CORNER_SIZE * 2,
       stroke: "darkgreen",
-      fill: "none",
       "stroke-width": "2",
+      width: TRASH_WIDTH,
+      x: xOfDiscardPile,
+      y: yOfDiscardPile,
     });
 
     this.leftYOffset = yOfDiscardPile + TRASH_HEIGHT + 2;

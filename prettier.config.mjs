@@ -2,13 +2,14 @@
 // https://prettier.io/docs/en/configuration.html
 
 // @ts-check
+/* eslint perfectionist/sort-arrays: ["error", { "useConfigurationIf": { "matchesAstSelector": "ArrayExpression" } }] */
 
 /** @type {import("prettier").Config} */
 const config = {
   overrides: [
     // Allow proper formatting of JSONC files that have JSON file extensions.
     {
-      files: ["**/.vscode/*.json", "**/tsconfig.json", "**/tsconfig.*.json"],
+      files: ["**/.vscode/*.json", "**/tsconfig.*.json", "**/tsconfig.json"],
       options: {
         parser: "jsonc",
       },

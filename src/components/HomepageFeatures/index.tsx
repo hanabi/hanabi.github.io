@@ -2,15 +2,15 @@ import useBaseUrl from "@docusaurus/useBaseUrl";
 import styles from "./styles.module.css";
 
 interface FeatureItem {
-  num: number;
-  title: string;
-  iconName: string;
-  description: React.JSX.Element;
-  link: string;
+  readonly num: number;
+  readonly title: string;
+  readonly iconName: string;
+  readonly description: Readonly<React.JSX.Element>;
+  readonly link: string;
 }
 
-// eslint-disable-next-line complete/require-capital-const-assertions, complete/require-capital-read-only
-const FeatureList: FeatureItem[] = [
+// eslint-disable-next-line complete/require-capital-const-assertions
+const FeatureList: readonly FeatureItem[] = [
   {
     num: 1,
     title: "Beginner's Guide",

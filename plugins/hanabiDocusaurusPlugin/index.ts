@@ -29,17 +29,6 @@ export default function hanabiDocusaurusPlugin(): Plugin {
                 loader: "@svgr/webpack",
                 options: {
                   /**
-                   * We add the "example" class to every SVG so that the text will respect the
-                   * light/dark theme.
-                   *
-                   * @see https://react-svgr.com/docs/options/#svg-props
-                   * @see ./src/css/custom.css
-                   */
-                  svgProps: {
-                    className: "example",
-                  },
-
-                  /**
                    * By default, SVGR will use the SVG Optimizer on the output. However, SVGO will
                    * mess up the class names, so we have to use the "prefixIds" plugin:
                    * https://svgo.dev/docs/plugins/prefixIds/
@@ -66,6 +55,17 @@ export default function hanabiDocusaurusPlugin(): Plugin {
                         },
                       },
                     ],
+                  },
+
+                  /**
+                   * We add the "example" class to every SVG so that the text will respect the
+                   * light/dark theme.
+                   *
+                   * @see https://react-svgr.com/docs/options/#svg-props
+                   * @see ./src/css/custom.css
+                   */
+                  svgProps: {
+                    className: "example",
                   },
                 },
               },

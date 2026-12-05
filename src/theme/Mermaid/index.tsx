@@ -5,20 +5,21 @@ import type { ReactZoomPanPinchContentRef } from "react-zoom-pan-pinch";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
 
 interface Props {
-  value: string;
+  readonly value: string;
 }
 
-const CONFIG = {
-  scroll_step: 0.5,
-} as const;
+const CONFIG = { scroll_step: 0.5 } as const;
 
 interface Size {
-  width: number;
-  height: number;
+  readonly width: number;
+  readonly height: number;
 }
 
 function useSize(ref: React.RefObject<HTMLElement | null>): Size {
-  const [size, setSize] = useState<Size>({ width: 1, height: 1 });
+  const [size, setSize] = useState<Size>({
+    width: 1,
+    height: 1,
+  });
   useLayoutEffect(() => {
     const r = ref.current;
     if (r === null) {
@@ -47,7 +48,13 @@ export default function MermaidWrapper(props: Props): ReactNode {
 
   useEffect(() => {
     if (transformWrapper.current !== null && chart.current !== null) {
-      transformWrapper.current.zoomToElement(chart.current, undefined, 0);
+      // `useEffect` callbacks cannot be async.
+      transformWrapper.current
+        .zoomToElement(chart.current, undefined, 0)
+        // eslint-disable-next-line unicorn/prefer-await
+        .catch((error: unknown) => {
+          console.error("Failed to zoom to the Mermaid chart:", error);
+        });
     }
   }, [containerSize, chartSize]);
 
@@ -56,15 +63,13 @@ export default function MermaidWrapper(props: Props): ReactNode {
       <div ref={container}>
         <TransformWrapper
           ref={transformWrapper}
-          wheel={{
-            step: CONFIG.scroll_step,
-          }}
+          wheel={{ step: CONFIG.scroll_step }}
         >
           <TransformComponent
             wrapperStyle={{
-              width: "100%",
               aspectRatio: chartSize.width / chartSize.height,
               maxHeight: "75vh",
+              width: "100%",
             }}
           >
             <div ref={chart}>

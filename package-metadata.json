@@ -1,0 +1,9 @@
+{
+  "@schema": "https://raw.githubusercontent.com/complete-ts/complete/refs/heads/main/packages/complete-cli/schemas/package-metadata-schema.json",
+  "devDependencies": {
+    "typescript": {
+      "lock-version": true,
+      "lock-reason": "TSESLint does not work yet with TypeScript 7: https://github.com/Hanabi-Live/hanabi-live/issues/3537"
+    }
+  }
+}
