@@ -13,6 +13,17 @@ const config = {
         parser: "jsonc",
       },
     },
+
+    // By default, Prettier will not break long lines in Markdown files:
+    // https://prettier.io/docs/options#prose-wrap
+    // We only want this setting to apply to Markdown files because it causes weird glitches in YAML
+    // files.
+    {
+      files: ["**/*.md"],
+      options: {
+        proseWrap: "always",
+      },
+    },
   ],
 
   plugins: [
