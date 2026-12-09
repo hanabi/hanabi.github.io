@@ -29,6 +29,7 @@ Use notation that the H-Group will be familiar with:
 - Use "red 3" instead of "3 red".
 - Use "r3" instead of "3r".
 - Use "r[3]" to indicate that a card is a red 3 but has a number 3 clue on it.
+- Use "#4" to indicate "turn 4" (instead of "t4").
 - If using a replay, then use the names of the players in the replay.
 - If using a hypothetical, always use the characters of Alice, Bob, Cathy,
   Donald, and Emily. (Alice should always be the player who performs the first
