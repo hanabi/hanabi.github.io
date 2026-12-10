@@ -124,7 +124,7 @@ function goToSpecificLevel() {
   // The Learning Path is also a common destination, so we provide a dedicated hotkey for this.
   const levelLowerCase = levelString.toLowerCase();
   if (levelLowerCase === "p" || levelLowerCase === "path") {
-    globalThis.location.assign("/learning-path/");
+    globalThis.location.assign("/learning-path");
     return;
   }
 
