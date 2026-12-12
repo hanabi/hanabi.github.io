@@ -143,7 +143,7 @@ function goToSpecificLevel() {
     return;
   }
 
-  globalThis.location.assign(`/level-${level}/`);
+  globalThis.location.assign(`/level-${level}`);
 }
 
 function isOnLandingPage() {
