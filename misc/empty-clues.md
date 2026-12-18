@@ -22,7 +22,7 @@
 | 3 (8, 13) | play 3          | number 3 or yellow          |
 | 4 (9, 14) | play 4          | number 4 or red             |
 
-### 5-Player / 6-Player (with 5 color clues)
+### 5-Player (with 5 color clues)
 
 | # mod 6    | action          | type of clue        |
 | ---------- | --------------- | ------------------- |
@@ -42,7 +42,7 @@
 - The player receiving the _Chop Move_ action can clue or discard, just like
   action 0.
 
-### 5-Player / 6 Player (with 3 color clues)
+### 5-Player (with 3 color clues)
 
 | # mod 5   | action          | type of clue       |
 | --------- | --------------- | ------------------ |

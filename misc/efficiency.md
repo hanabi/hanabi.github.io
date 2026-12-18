@@ -68,7 +68,7 @@
   - `total cards that need to be played / maximum number of clues that can be given before the game ends`
 - The formula for minimum efficiency is:
   - `(5 * number of suits) / (8 + floor((starting pace + number of suits - unusable clues) / discards per clue))`
-  - "unusable clues" is 1 by default, but 2 in a 5/6-player game
+  - "unusable clues" is 1 by default, but 2 in a 5-player game
   - "unusable clues" is equal to the number of suits in a _Throw It in a Hole_
     game
   - "discards per clue" is 1 by default, but 2 in a _Clue Starved_ game
@@ -78,5 +78,5 @@
   - number of suits because you get a clue back for each 5 played of the suit
   - unusable clues because you don't get to use the clue that you get for
     playing the final 5
-  - unusable clues is 2 in a 5/6-player game because you cannot play 6 or 7
-    cards of the same suit in the final round
+  - unusable clues is 2 in a 5-player game because you cannot play 6 or 7 cards
+    of the same suit in the final round
