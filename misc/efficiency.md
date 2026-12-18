@@ -9,23 +9,23 @@
 
 ## Starting Pace
 
-| Variant Type           | 2-player | 3/4-player | 5-player | 6-player |
-| ---------------------- | -------- | ---------- | -------- | -------- |
-| 6 Suits                | 22       | 18         | 15       | 18       |
-| 6 Suits w/ 1x 1oE      | 17       | 13         | 10       | 13       |
-| 6 Suits w/ 2x 1oE      | 12       | 8          | 5        | 8        |
-| 6 Suits (Up or Down)   | 16       | 12         | 9        | 12       |
-| 6 Suits (Clue Starved) | 22       | 18         | 15       | 18       |
-| 5 Suits                | 17       | 13         | 10       | 13       |
-| 5 Suits w/ 1x 1oE      | 12       | 8          | 5        | 8        |
-| 5 Suits (Up or Down)   | 12       | 8          | 5        | 8        |
-| 5 Suits (Clue Starved) | 17       | 13         | 10       | 13       |
-| 4 Suits                | 12       | 8          | 5        | 8        |
-| 4 Suits w/ 1x 1oE      | 7        | 3          | 0        | 3        |
-| 4 Suits (Up or Down)   | 8        | 4          | 1        | 4        |
-| 4 Suits (Clue Starved) | 12       | 8          | 5        | 8        |
-| 3 Suits                | 7        | 3          | 0        | 3        |
-| 3 Suits (Clue Starved) | 7        | 3          | 0        | 3        |
+| Variant Type           | 2-player | 3/4-player | 5-player |
+| ---------------------- | -------- | ---------- | -------- |
+| 6 Suits                | 22       | 18         | 15       |
+| 6 Suits w/ 1x 1oE      | 17       | 13         | 10       |
+| 6 Suits w/ 2x 1oE      | 12       | 8          | 5        |
+| 6 Suits (Up or Down)   | 16       | 12         | 9        |
+| 6 Suits (Clue Starved) | 22       | 18         | 15       |
+| 5 Suits                | 17       | 13         | 10       |
+| 5 Suits w/ 1x 1oE      | 12       | 8          | 5        |
+| 5 Suits (Up or Down)   | 12       | 8          | 5        |
+| 5 Suits (Clue Starved) | 17       | 13         | 10       |
+| 4 Suits                | 12       | 8          | 5        |
+| 4 Suits w/ 1x 1oE      | 7        | 3          | 0        |
+| 4 Suits (Up or Down)   | 8        | 4          | 1        |
+| 4 Suits (Clue Starved) | 12       | 8          | 5        |
+| 3 Suits                | 7        | 3          | 0        |
+| 3 Suits (Clue Starved) | 7        | 3          | 0        |
 
 ## Efficiency
 
@@ -37,32 +37,32 @@
 
 ## Minimum Efficiency Needed for a Perfect Score
 
-| Variant Type                           | 2-player | 3/4-player | 5-player | 6-player |
-| -------------------------------------- | -------- | ---------- | -------- | -------- |
-| 6 Suits                                | 0.86     | 0.97       | 1.11     | 1.00     |
-| 6 Suits w/ 1x 1oE                      | 1.00     | 1.15       | 1.36     | 1.20     |
-| 6 Suits w/ 2x 1oE                      | 1.20     | 1.43       | 1.76     | 1.50     |
-| 6 Suits (Up or Down)                   | 1.03     | 1.20       | 1.43     | 1.25     |
-| 6 Suits (Clue Starved)                 | 1.43     | 1.58       | 1.76     | 1.58     |
-| 6 Suits (Throw It in a Hole)           | 1.00     | 1.15       | 1.30     | 1.15     |
-| 6 Suits (Throw It in a Hole) w/ 1x 1oE | 1.25     | 1.50       | 1.88     | 1.58     |
-| 6 Suits (Critical Fours)               | 1.03     | 1.20       | 1.43     | 1.25     |
-| 6 Suits (Critical Fours) w/ 1x 1oE     | 1.20     | 1.43       | 1.76     | 1.50     |
-| 5 Suits                                | 0.86     | 1.00       | 1.19     | 1.04     |
-| 5 Suits w/ 1x 1oE                      | 1.04     | 1.25       | 1.56     | 1.32     |
-| 5 Suits (Up or Down)                   | 1.04     | 1.25       | 1.56     | 1.32     |
-| 5 Suits (Clue Starved)                 | 1.39     | 1.56       | 1.79     | 1.56     |
-| 5 Suits (Throw It in a Hole)           | 1.00     | 1.19       | 1.39     | 1.19     |
-| 5 Suits (Throw It in a Hole) w/ 1x 1oE | 1.32     | 1.67       | 2.27     | 1.79     |
-| 5 Suits (Critical Fours)               | 1.04     | 1.25       | 1.56     | 1.32     |
-| 4 Suits                                | 0.87     | 1.05       | 1.33     | 1.11     |
-| 4 Suits w/ 1x 1oE                      | 1.11     | 1.43       | 2.00     | 1.54     |
-| 4 Suits (Up or Down)                   | 1.05     | 1.33       | 1.82     | 1.43     |
-| 4 Suits (Clue Starved)                 | 1.33     | 1.54       | 1.82     | 1.54     |
-| 4 Suits (Throw It in a Hole)           | 1.00     | 1.25       | 1.54     | 1.25     |
-| 3 Suits                                | 0.88     | 1.15       | 1.67     | 1.25     |
-| 3 Suits (Clue Starved)                 | 1.25     | 1.50       | 1.88     | 1.50     |
-| 3 Suits (Throw It in a Hole)           | 1.00     | 1.36       | 1.88     | 1.36     |
+| Variant Type                           | 2-player | 3/4-player | 5-player |
+| -------------------------------------- | -------- | ---------- | -------- |
+| 6 Suits                                | 0.86     | 0.97       | 1.11     |
+| 6 Suits w/ 1x 1oE                      | 1.00     | 1.15       | 1.36     |
+| 6 Suits w/ 2x 1oE                      | 1.20     | 1.43       | 1.76     |
+| 6 Suits (Up or Down)                   | 1.03     | 1.20       | 1.43     |
+| 6 Suits (Clue Starved)                 | 1.43     | 1.58       | 1.76     |
+| 6 Suits (Throw It in a Hole)           | 1.00     | 1.15       | 1.30     |
+| 6 Suits (Throw It in a Hole) w/ 1x 1oE | 1.25     | 1.50       | 1.88     |
+| 6 Suits (Critical Fours)               | 1.03     | 1.20       | 1.43     |
+| 6 Suits (Critical Fours) w/ 1x 1oE     | 1.20     | 1.43       | 1.76     |
+| 5 Suits                                | 0.86     | 1.00       | 1.19     |
+| 5 Suits w/ 1x 1oE                      | 1.04     | 1.25       | 1.56     |
+| 5 Suits (Up or Down)                   | 1.04     | 1.25       | 1.56     |
+| 5 Suits (Clue Starved)                 | 1.39     | 1.56       | 1.79     |
+| 5 Suits (Throw It in a Hole)           | 1.00     | 1.19       | 1.39     |
+| 5 Suits (Throw It in a Hole) w/ 1x 1oE | 1.32     | 1.67       | 2.27     |
+| 5 Suits (Critical Fours)               | 1.04     | 1.25       | 1.56     |
+| 4 Suits                                | 0.87     | 1.05       | 1.33     |
+| 4 Suits w/ 1x 1oE                      | 1.11     | 1.43       | 2.00     |
+| 4 Suits (Up or Down)                   | 1.05     | 1.33       | 1.82     |
+| 4 Suits (Clue Starved)                 | 1.33     | 1.54       | 1.82     |
+| 4 Suits (Throw It in a Hole)           | 1.00     | 1.25       | 1.54     |
+| 3 Suits                                | 0.88     | 1.15       | 1.67     |
+| 3 Suits (Clue Starved)                 | 1.25     | 1.50       | 1.88     |
+| 3 Suits (Throw It in a Hole)           | 1.00     | 1.36       | 1.88     |
 
 - Minimum efficiency is defined as:
   - `total cards that need to be played / maximum number of clues that can be given before the game ends`
