@@ -8,10 +8,10 @@ convention, this page will go into a bit more detail.
 ## Chop-Focus
 
 - In the H-Group convention framework, we play with
-  [_Chop-Focus_](https://hanabi.github.io/beginner/single-card-focus), which
-  allows us to "get" playable cards that are on chop. Nearly all other Hanabi
-  groups play with a simpler system (e.g. _Play Clues_ are always focused on the
-  leftmost card). Why do we have _Chop-Focus_?
+  [_Chop-Focus_](https://hanabi.github.io/beginner/single-card-focus#example-2-chop-focus),
+  which allows us to "get" playable cards that are on chop. Nearly all other
+  Hanabi groups play with a simpler system (e.g. _Play Clues_ are always focused
+  on the leftmost card). Why do we have _Chop-Focus_?
 - Most Hanabi groups independently come up with the _Finesse_ and the _Bluff_;
   they are considered to be the two core tools that allow players to be
   highly-efficient. In the H-Group, we use these tools as building blocks to
@@ -37,7 +37,7 @@ convention, this page will go into a bit more detail.
 ## The 2 Save
 
 - In the H-Group convention framework, we play with the
-  [_2 Save_](https://hanabi.github.io/level-1/#the-2-save) convention, which
+  [_2 Save_](https://hanabi.github.io/level-1#the-2-save) convention, which
   allow us to easily save the first copy of every 2 that is drawn. This
   convention does not exist in other convention frameworks like _Board Game
   Arena_.
@@ -131,15 +131,15 @@ convention, this page will go into a bit more detail.
 ## 3 Bluffs
 
 - In the H-Group convention framework, we extend the
-  [_Bluff_](https://hanabi.github.io/level-10#the-bluff) convention, allowing
+  [_Bluff_](https://hanabi.github.io/level-11#the-bluff) convention, allowing
   players to _Bluff_ with
-  [any 3 that they want](https://hanabi.github.io/level-12#the-3-bluff). Why?
+  [any 3 that they want](https://hanabi.github.io/level-13#the-3-bluff). Why?
 - Read the [story of 3 Bluffs](3-bluffs.md), which is on a separate page.
 
 ## Discarding Trash From Left to Right
 
 - In the H-Group convention framework,
-  [we discard known-trash from left to right](https://hanabi.github.io/level-6#the-trash-order-chop-move-tocm).
+  [we discard known-trash from left to right](https://hanabi.github.io/level-14#the-trash-order-chop-move-tocm).
   Why?
 - Intuitively, you would expect that trash should be discarded from right to
   left, because that is the order that we normally discard cards in.
@@ -166,7 +166,7 @@ convention, this page will go into a bit more detail.
 ## The Elimination Finesse Calling for Oldest Card
 
 - In the H-Group convention framework, we arbitrarily decide that
-  [_Elimination Finesses_ call for the rightmost card](https://hanabi.github.io/level-16#the-elimination-finesse)
+  [_Elimination Finesses_ call for the rightmost card](https://hanabi.github.io/level-18#the-elimination-finesse)
   instead of the leftmost card. Why?
 - Intuitively, you would expect the leftmost card should be called for, since
   that is how _Finesses_ normally work.
@@ -197,7 +197,7 @@ convention, this page will go into a bit more detail.
 ## The 5-Pull
 
 - In the H-Group convention framework, we play with the
-  [_5 Pull_](https://hanabi.github.io/level-17#the-5-pull), which is a move that
+  [_5 Pull_](https://hanabi.github.io/level-19#the-5-pull), which is a move that
   causes a blind-play to the right of the 5. Where did this arbitrary convention
   come from?
 - Right now, we play with a rule of "you cannot perform a _5 Stall_ if there is
