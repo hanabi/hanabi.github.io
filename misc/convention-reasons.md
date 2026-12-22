@@ -145,7 +145,7 @@ convention, this page will go into a bit more detail.
   left, because that is the order that we normally discard cards in.
 - However, this does not work well if you use the _Trash Finesse_ convention and
   it gets deferred.
-- For example, consider [this replay](https://hanabi.live/replay/16627#32):
+- For example, consider [this replay](https://hanab.live/replay/16627#32):
   - On turn 32, from xdragun's perspective, Zamiel's clue can be either a _Play
     Clue_ (on a purple 1) or a _Trash Finesse_ (on a _Trash_ 1).
   - On turn 34, from xdragun's perspective, it is possible that Libster deferred
