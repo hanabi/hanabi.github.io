@@ -145,23 +145,24 @@ convention, this page will go into a bit more detail.
   left, because that is the order that we normally discard cards in.
 - However, this does not work well if you use the _Trash Finesse_ convention and
   it gets deferred.
-- For example, consider [this replay](https://hanab.live/replay/16627#32):
-  - On turn 32, from xdragun's perspective, Zamiel's clue can be either a _Play
-    Clue_ (on a purple 1) or a _Trash Finesse_ (on a _Trash_ 1).
-  - On turn 34, from xdragun's perspective, it is possible that Libster deferred
+- For example, consider
+  [this replay](https://hanab.live/replay-json/415e2s3wd1qylntzpnwd-f0kapgiqkpgafcuhubkm-izxaf1mcoj0zurv2rhvx-slb,03lae1ad1abaanpa-dbafsacaaowaeaaisaba-atlacaahgaeaavaacaau-balwadaaeaazxaebaxka-caasaakba3bayaa2lacg-adaa7aa8ba0gabaa9ba4-aa5aaraabtadaaBaapba-1bawxaboacaaCaaK1abo-adaaLbaDbaHsadtadbaA-aaPwadaadaaQaamaaqoa-dxadaaEba6aaGaag,r-y-g-b-p-ra,#32):
+  - On turn 32, from Bob's perspective, Cathy's clue can be either a _Play Clue_
+    (on a purple 1) or a _Trash Finesse_ (on a _Trash_ 1).
+  - On turn 34, from Bob's perspective, it is possible that Donald deferred
     playing into the _Trash Finesse_ in order to perform a _Bluff_ of his own.
     Thus, the card is still in a superposition of these two possibilities.
 
-| Convention Decision | Real Card Identity | Card Identity Assumed | xdragun will   | Outcome                                                                          |
-| ------------------- | ------------------ | --------------------- | -------------- | -------------------------------------------------------------------------------- |
-| discard leftmost    | purple 1           | purple 1              | discard slot 1 | _Gentleman's Discard_ ✔️                                                         |
-| discard leftmost    | purple 1           | trash 1               | discard slot 1 | attempted normal discard that turns into a _Gentleman's Discard_ ✔️              |
-| discard leftmost    | trash 1            | purple 1              | discard slot 1 | attempted normal discard that turns into a _Gentleman's Discard_ ✔️              |
-| discard leftmost    | trash 1            | trash 1               | discard slot 1 | normal discard, nothing special happens ✔️                                       |
-| discard rightmost   | purple 1           | purple 1              | discard slot 1 | _Gentleman's Discard_ ✔️                                                         |
-| discard rightmost   | purple 1           | trash 1               | discard slot 3 | attempted normal discard that turns into a _Trash Order Chop Move_ on Libster ❌ |
-| discard rightmost   | trash 1            | purple 1              | discard slot 1 | attempted normal discard that turns into a _Trash Order Chop Move_ on Libster ❌ |
-| discard rightmost   | trash 1            | trash 1               | discard slot 3 | normal discard, nothing special happens ✔️                                       |
+| Convention Decision | Real Card Identity | Card Identity Assumed | Bob will       | Outcome                                                                         |
+| ------------------- | ------------------ | --------------------- | -------------- | ------------------------------------------------------------------------------- |
+| discard leftmost    | purple 1           | purple 1              | discard slot 1 | _Gentleman's Discard_ ✔️                                                        |
+| discard leftmost    | purple 1           | trash 1               | discard slot 1 | attempted normal discard that turns into a _Gentleman's Discard_ ✔️             |
+| discard leftmost    | trash 1            | purple 1              | discard slot 1 | attempted normal discard that turns into a _Gentleman's Discard_ ✔️             |
+| discard leftmost    | trash 1            | trash 1               | discard slot 1 | normal discard, nothing special happens ✔️                                      |
+| discard rightmost   | purple 1           | purple 1              | discard slot 1 | _Gentleman's Discard_ ✔️                                                        |
+| discard rightmost   | purple 1           | trash 1               | discard slot 3 | attempted normal discard that turns into a _Trash Order Chop Move_ on Donald ❌ |
+| discard rightmost   | trash 1            | purple 1              | discard slot 1 | attempted normal discard that turns into a _Trash Order Chop Move_ on Donald ❌ |
+| discard rightmost   | trash 1            | trash 1               | discard slot 3 | normal discard, nothing special happens ✔️                                      |
 
 ## The Elimination Finesse Calling for Oldest Card
 
