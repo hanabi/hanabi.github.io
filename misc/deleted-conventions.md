@@ -375,7 +375,7 @@ strategies.
   A _Bad Touch Bluff_ could instead get an unrelated playable card.
 - Related moves included the _Bad Touch Double Finesse_ and _Bad Touch Double
   Bluff_ for 3's, and the _Bad Touch Triple Finesse_ for 4's. The deliberate
-  duplication overrode the usual _3 Bluff_ or _4 Double Bluff_ interpretation to
+  duplication overrode the usual _3 Bluff_ or _Double Bluff_ interpretation to
   call for additional blind-plays.
 - Additionally, we also had a _Bad Touch Layered Finesse_, where by duplicating
   a card that would otherwise result in a one-blind-play _Bluff_, you could turn
