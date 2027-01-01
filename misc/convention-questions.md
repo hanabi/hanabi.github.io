@@ -43,9 +43,9 @@ Use notation that the H-Group will be familiar with:
 - Provide a detailed explanation as to **why** you think it is the best answer,
   linking to the relevant sections of the website if necessary.
 - For example, the following question is bad:
-  - /replay 12345 12<br>Level 11 game. Is this a 5 Stall or a 5 Pull?
+  - /replay 12345 12<br>Level 19 game. Is this a 5 Stall or a 5 Pull?
 - For example, the following question is good:
-  - /replay 12345 12<br>Level 11 game. Here, it is Alice's turn. It is also the
+  - /replay 12345 12<br>Level 19 game. Here, it is Alice's turn. It is also the
     Early Game and no 5 Stalls have been given yet. Thus, based on my
     understanding of the conventions, when Alice clues number 5 to Bob, it would
     just be a 5 Stall, because there is no other possible clues that Alice can
